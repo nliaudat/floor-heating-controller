@@ -62,12 +62,15 @@ web_server:
 api:
   reboot_timeout: 30min
 
+<<<<<<< HEAD
+=======
 # Neeeded for BLE sensors. This might not work well on esp32-c3, "normal"-ESP32 is recommendet.
 # esp32_ble_tracker:
 #   scan_parameters:
 #     window: 300ms
 #     interval: 320ms
 #     active: False
+>>>>>>> main
 
 
 ############## Channels definition (packages as template : https://espHOME.io/guides/configuration-types.html#packages-as-templates)
@@ -80,6 +83,9 @@ packages:
         pump_mac_address: ${pump_mac_address}
         circulation_check_interval: "24h"
         circulation_run_duration: "5min"
+
+  # Uncomment to enable the I2C display component
+  # display: !include packages/ssd1306_i2c_display.yaml
 
 ##### Sample PID config
   # channel_1: !include
