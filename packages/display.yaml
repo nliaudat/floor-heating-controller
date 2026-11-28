@@ -5,12 +5,6 @@ i2c:
     scan: true
     frequency: 400kHz
 
-sensor:
-  - platform: uptime
-    name: "Uptime"
-    id: uptime_sensor
-    update_interval: 1s
-
 text_sensor:
   - platform: wifi_info
     ip_address:
@@ -36,7 +30,7 @@ display:
       it.printf(0, 0, id(font_small), "IP: %s", id(ip_address).state.c_str());
 
       // Uptime
-      // int total_seconds = id(uptime_sensor).state;
+      // int total_seconds = id(${id_prefix}uptime_sensor).state;
       // int days = total_seconds / 86400;
       // int hours = (total_seconds % 86400) / 3600;
       // int minutes = (total_seconds % 3600) / 60;
