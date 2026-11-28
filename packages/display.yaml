@@ -1,0 +1,50 @@
+i2c:
+  - id: bus_a
+    sda: 21
+    scl: 22
+    scan: true
+    frequency: 400kHz
+
+sensor:
+  - platform: uptime
+    name: "Uptime"
+    id: uptime_sensor
+    update_interval: 1s
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: "IP Address"
+      id: ip_address
+
+font:
+  - file: "gfonts://Open Sans"
+    id: font_large
+    size: 16
+  - file: "gfonts://Open Sans"
+    id: font_small
+    size: 10
+
+display:
+  - platform: ssd1306_i2c
+    i2c_id: bus_a
+    model: "SSD1306 128x64"
+    address: 0x3C
+    update_interval: 1s
+    lambda: |-
+      // Network info
+      it.printf(0, 0, id(font_small), "IP: %s", id(ip_address).state.c_str());
+
+      // Uptime
+      // int total_seconds = id(uptime_sensor).state;
+      // int days = total_seconds / 86400;
+      // int hours = (total_seconds % 86400) / 3600;
+      // int minutes = (total_seconds % 3600) / 60;
+      // int seconds = total_seconds % 60;
+      //it.printf(0, 36, id(font_small), "Uptime: %dd %02d:%02d:%02d", days, hours, minutes, seconds);
+
+      // Sensors
+      it.printf(0, 12, id(font_small), "VL: %.1f°C", id(${id_prefix}dallas_input_temp).state);
+      it.printf(66, 12, id(font_small), "RL: %.1f°C", id(${id_prefix}dallas_output_temp).state);
+      it.printf(0, 24, id(font_small), "B: %.1f/%.1f", id(living_thermostat).target_temperature, id(living_room_temperature_sensor).state);
+      //it.printf(66, 48, id(font_small), "ESP: %.1f°C", id(${id_prefix}internal_temperature).state);
