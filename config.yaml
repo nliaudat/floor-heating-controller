@@ -75,7 +75,8 @@ packages:
         circulation_check_interval: "24h"
         circulation_run_duration: "5min"
 
-  display: !include packages/display.yaml
+  # Uncomment to enable the I2C display component
+  # display: !include packages/display.yaml
 
 ##### Sample PID config
   # channel_1: !include
