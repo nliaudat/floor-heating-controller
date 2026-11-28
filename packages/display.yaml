@@ -1,7 +1,7 @@
 i2c:
   - id: bus_a
-    sda: 21 // esp32, change for esp32-c3
-    scl: 22 // esp32, change for esp32-c3
+    sda: 21 # esp32, change for esp32-c3
+    scl: 22 # esp32, change for esp32-c3
     scan: true
     frequency: 400kHz
 
