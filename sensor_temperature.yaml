@@ -30,7 +30,7 @@ sensor:
     name: "Bathroom temperature sensor from hassio"
     entity_id: sensor.ble_xiaomi_bain_temperature
     id: bathroom_temperature_sensor
-    
+
   - platform: homeassistant
     name: "Corridor temperature sensor from hassio"
     entity_id: sensor.ble_xiaomi_corridor_temperature
@@ -40,7 +40,7 @@ sensor:
     name: "Storage temperature sensor from hassio"
     entity_id: sensor.ble_xiaomi_reduit_temperature
     id: reduit_temperature_sensor
-    
+
   # - platform: homeassistant
     # name: "Indoor temperature sensor from hassio"
     # entity_id: sensor.indoor_temperature
@@ -67,7 +67,7 @@ sensor:
     # name: "Bathroom temperature sensor from hassio"
     # entity_id: sensor.bain_temperature
     # id: bathroom_temperature_sensor
-    
+
   # - platform: homeassistant
     # name: "Corridor temperature sensor from hassio"
     # entity_id: sensor.corridor_temperature
@@ -77,7 +77,7 @@ sensor:
     # name: "Storage temperature sensor from hassio"
     # entity_id: sensor.reduit_temperature
     # id: reduit_temperature_sensor
-    
+
   # - platform: homeassistant
     # name: "Indoor temperature sensor from hassio"
     # entity_id: sensor.indoor_temperature
@@ -98,7 +98,7 @@ sensor:
     # update_interval: 30s
 
 
-    
+
   # - platform: xiaomi_lywsdcgq
     # mac_address: 58:2D:34:37:F1:10
     # temperature:
@@ -111,7 +111,24 @@ sensor:
       # name: "Corridor Xiaomi LYWSDCGQ Battery Level"
       # id: xiaomi_corridor_battery_level
 
-      
+
+  # BLE Sensors with eInk display. These sensors need to be paired with the xiami app
+  # and then the tokens need to extrated e.g. with https://github.com/piotrmachowski/xiaomi-cloud-tokens-extractor
+  # - platform: xiaomi_xmwsdj04mmc
+  #   mac_address: 8C:F6:81:9B:5B:14
+  #   bindkey: "98bf79a857b8a3b3e70cfb043d431e79"
+  #   temperature:
+  #     name: "Bad EG Temperatur"
+  #     id: bad_eg_temperatur
+  #   humidity:
+  #     name: "Bad EG Luftfeuchtigkeit"
+  #     id: bad_eg_luftfeuchtigkeit
+  #   battery_level:
+  #     name: "Bad EG Batterie Level"
+  #     id: bad_eg_batterie_level
+
+
+
 # Connect 1-Wire bus with DS18B20 temperature sensors
 
 # dallas:
