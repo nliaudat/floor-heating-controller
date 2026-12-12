@@ -1,12 +1,17 @@
 # change log 
-## v124:
-* pump control via ESP-NOW is now disabled by default : uncomment pump_control in config.yaml to use it
+## v125:
+* add thermal performance indicators : documentation, Home Assistant package (experimental) and analysis script
+* add pump control via ESP-NOW with anti-seize circulation, disabled by default : uncomment pump_control in config.yaml to use it
+* add I2C display support (SSD1306)
 * add esphomebuilder.yaml example (ESPHome Builder, proposed by derpeter in issue #26)
+* add configuration example for Xiaomi XMWSDJ04MMC BLE sensors
 * secrets.yaml is no longer tracked by git : back up your own before updating, or recreate it from secrets.yaml.example
-* fix : remove psram from the ESP32-C3 board (not supported by the chip)
-* fix : pump_control.yaml sends PUMP_OFF after the anti-seize circulation when there is no heat demand
-* fix : odd/even log messages in script_calibrate_valves.yaml
 * move modules to the packages/ folder : update the include paths in your own config.yaml (ex: `!include packages/logger.yaml`)
+* fix : remove psram from the ESP32-C3 board (not supported by the chip)
+* fix : deprecated raw sensor value access
+* fix : odd/even log messages in script_calibrate_valves.yaml
+* remove the external ADC component workaround, no more needed
+## v124:
 * fix psram for ESP32 boards
 * use new ADC lib (https://github.com/esphome/esphome/pull/9021)
 ## v123:
