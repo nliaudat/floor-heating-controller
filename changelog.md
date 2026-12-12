@@ -1,5 +1,6 @@
 # change log 
 ## v124:
+* pump control via ESP-NOW is now disabled by default : uncomment pump_control in config.yaml to use it
 * add esphomebuilder.yaml example (ESPHome Builder, proposed by derpeter in issue #26)
 * secrets.yaml is no longer tracked by git : back up your own before updating, or recreate it from secrets.yaml.example
 * fix : remove psram from the ESP32-C3 board (not supported by the chip)

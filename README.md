@@ -36,6 +36,8 @@ esphome run config.yaml
 Start from [esphomebuilder.yaml](esphomebuilder.yaml) : it pulls this repository as a remote package. The required secrets are listed at the top of the file.
 
 ## Using ESPNOW for the pump controller
+The pump control is disabled by default : uncomment `pump_control` in config.yaml and set `pump_mac_address`.
+
 Add the following to your esp relay config:
 
 ``` yaml
