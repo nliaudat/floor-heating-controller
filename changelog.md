@@ -1,5 +1,10 @@
 # change log 
 ## v124:
+* secrets.yaml is no longer tracked by git : back up your own before updating, or recreate it from secrets.yaml.example
+* fix : remove psram from the ESP32-C3 board (not supported by the chip)
+* fix : pump_control.yaml sends PUMP_OFF after the anti-seize circulation when there is no heat demand
+* fix : odd/even log messages in script_calibrate_valves.yaml
+* move modules to the packages/ folder : update the include paths in your own config.yaml (ex: `!include packages/logger.yaml`)
 * fix psram for ESP32 boards
 * use new ADC lib (https://github.com/esphome/esphome/pull/9021)
 ## v123:

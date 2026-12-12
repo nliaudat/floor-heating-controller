@@ -11,7 +11,8 @@ pip install --upgrade esphome
 * Check the [wiki](https://github.com/nliaudat/floor-heating-controller/wiki)
 * Adapt config.yaml to your needs
 * Adapt sensor_temperature.yaml with your temperature sensors
-* Adapt wifi.yaml + secrets.yaml
+* Copy secrets.yaml.example to secrets.yaml, then adapt wifi.yaml + secrets.yaml
+* The other modules (boards, heating channel templates, sensors, logger, ...) are in the `packages/` folder
 
 #1st time upload : 
 * Detach the ESP32 board from the shield and connect it the through usb

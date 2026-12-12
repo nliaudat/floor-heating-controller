@@ -43,6 +43,16 @@ script:
           
       - delay: ${circulation_run_duration}
 
+      # keep the pump running if a zone started to call for heat meanwhile
+      - if:
+          condition:
+            binary_sensor.is_off: global_heat_demand
+          then:
+            - logger.log: "Circulation: done, sending PUMP_OFF."
+            - espnow.send:
+                address: "${pump_mac_address}"
+                data: "PUMP_OFF"
+
 binary_sensor:
   - platform: template
     name: "Global Heat Demand"

@@ -78,7 +78,7 @@ packages:
 ##### Sample Pump controll via ESP Now
 
   pump_control: !include
-      file: pump_control.yaml
+      file: packages/pump_control.yaml
       vars:
         pump_mac_address: ${pump_mac_address}
         circulation_check_interval: "24h"
@@ -89,7 +89,7 @@ packages:
 
 ##### Sample PID config
   # channel_1: !include
-    # file: heating_channel_PID.yaml
+    # file: packages/heating_channel_PID.yaml
     # vars:
       # channel_number: 1
       # id: wc #bad
@@ -111,7 +111,7 @@ packages:
 
 ##### Sample linear config
   # channel_2: !include
-    # file: heating_channel_linear.yaml
+    # file: packages/heating_channel_linear.yaml
     # vars:
       # channel_number: 2
       # id: storage
@@ -143,7 +143,7 @@ packages:
 
 ##### Sample tanh (non linear) config
   # channel_1: !include
-    # file: heating_channel_tanh.yaml
+    # file: packages/heating_channel_tanh.yaml
     # vars:
       # channel_number: 1
       # id: wc
@@ -176,7 +176,7 @@ packages:
 
 ##### Sample fully remote controlled channel config
   # channel_1: !include
-    # file: heating_channel_remote_controlled.yaml
+    # file: packages/heating_channel_remote_controlled.yaml
     # vars:
       # channel_number: 1
       # id: wc
@@ -209,7 +209,7 @@ packages:
 
 #### normal channel config
   channel_1: !include
-    file: heating_channel_tanh.yaml
+    file: packages/heating_channel_tanh.yaml
     vars:
       channel_number: 1
       id: wc
@@ -244,7 +244,7 @@ packages:
 
 
   channel_2: !include
-    file: heating_channel_tanh.yaml
+    file: packages/heating_channel_tanh.yaml
     vars:
       channel_number: 2
       id: storage
@@ -278,7 +278,7 @@ packages:
 
 
   channel_3: !include
-    file: heating_channel_tanh.yaml
+    file: packages/heating_channel_tanh.yaml
     vars:
       channel_number: 3
       id: living
@@ -311,7 +311,7 @@ packages:
 
 
   channel_4: !include
-    file: heating_channel_tanh.yaml
+    file: packages/heating_channel_tanh.yaml
     vars:
       channel_number: 4
       id: dining
@@ -344,7 +344,7 @@ packages:
 
 
   channel_5: !include
-    file: heating_channel_tanh.yaml
+    file: packages/heating_channel_tanh.yaml
     vars:
       channel_number: 5
       id: kitchen
@@ -385,7 +385,7 @@ packages:
 
 
   channel_6: !include
-    file: heating_channel_tanh.yaml
+    file: packages/heating_channel_tanh.yaml
     vars:
       channel_number: 6
       id: office
@@ -418,7 +418,7 @@ packages:
 
 
   channel_7: !include
-    file: heating_channel_tanh.yaml
+    file: packages/heating_channel_tanh.yaml
     vars:
       channel_number: 7
       id: bedroom
@@ -451,7 +451,7 @@ packages:
 
 
   channel_8: !include
-    file: heating_channel_tanh.yaml
+    file: packages/heating_channel_tanh.yaml
     vars:
       channel_number: 8
       id: bathroom
@@ -487,16 +487,16 @@ packages:
 
 
 
-  board: !include board_esp32.yaml
-  # board: !include board_esp32-C3.yaml
-  logger: !include logger.yaml
-  sn74hc595: !include sn74hc595.yaml
+  board: !include packages/board_esp32.yaml
+  # board: !include packages/board_esp32-C3.yaml
+  logger: !include packages/logger.yaml
+  sn74hc595: !include packages/sn74hc595.yaml
   wifi: !include wifi.yaml
-  time: !include time.yaml
-  script_calibrate_valves: !include script_calibrate_valves.yaml
-  switch_others: !include switch_others.yaml
-  inputs: !include inputs.yaml
-  sensor_adc: !include sensor_adc.yaml
+  time: !include packages/time.yaml
+  script_calibrate_valves: !include packages/script_calibrate_valves.yaml
+  switch_others: !include packages/switch_others.yaml
+  inputs: !include packages/inputs.yaml
+  sensor_adc: !include packages/sensor_adc.yaml
   sensor_temperature: !include sensor_temperature.yaml
-  sensor_others: !include sensor_others.yaml
-  onwire: !include onewire.yaml #only for boards >= rev 61
+  sensor_others: !include packages/sensor_others.yaml
+  onwire: !include packages/onewire.yaml #only for boards >= rev 61

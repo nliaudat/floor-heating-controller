@@ -1,0 +1,4 @@
+# Wi-Fi and hotspot passwords
+secrets.yaml
+# ESPHome build output (compiled firmware contains the secrets)
+.esphome/
