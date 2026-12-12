@@ -35,6 +35,9 @@ esphome run config.yaml
 ## Using ESPHome Builder (Home Assistant add-on)
 Start from [esphomebuilder.yaml](esphomebuilder.yaml) : it pulls this repository as a remote package. The required secrets are listed at the top of the file.
 
+## Thermal performance indicators
+[docs/thermal_performance_indicators.md](docs/thermal_performance_indicators.md) describes the indicators, with references, the Home Assistant package in `homeassistant/` and the script in `tools/` that computes them from recorded data.
+
 ## Using ESPNOW for the pump controller
 The pump control is disabled by default : uncomment `pump_control` in config.yaml and set `pump_mac_address`.
 

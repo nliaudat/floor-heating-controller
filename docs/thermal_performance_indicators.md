@@ -144,7 +144,47 @@ Per room, the validity rules use that room's own valve and temperature. Degree h
 | `sensor.kpi_<room>_above_degree_hours` | $DH^+$, cumulative |
 | `sensor.kpi_<room>_below_degree_hours_today`, `..._above_...` | Daily values; confirm the exact ids after the first start |
 
-The templates were tested with simulated states, outside Home Assistant.
+The templates are tested with simulated states, outside Home Assistant:
+
+```bash
+pip install jinja2 pyyaml
+python tests/test_thermal_kpi.py
+```
+
+## 8. Computing the indicators from recorded data
+
+[`tools/compute_thermal_kpi.py`](../tools/compute_thermal_kpi.py) computes the indicators from exported history. No data is included in this repository.
+
+```bash
+pip install pandas numpy
+python tools/compute_thermal_kpi.py <data folder> --out kpi_results
+```
+
+**Input.** CSV files without a header, two columns (UTC time, value), one value per minute:
+
+- `<room>_temperature.csv` and `<room>_target_temperature.csv` for `bathroom`, `bedroom`, `dining` and `office` (edit `ROOMS` in the script for other rooms)
+- `heating_circuit_input_temp.csv`, `heating_circuit_output_temp.csv`
+- `outdoor_temperature.csv`
+
+**Data preparation.** A day on which a measured temperature never changes is treated as a filled gap and dropped (targets are exempt). Water temperatures outside 5 to 60 °C are dropped as sensor faults. A heating season runs from October to April.
+
+**Valve positions are reconstructed**, not measured: $u=\tanh(0.7\,(\theta_{set}-\theta_i))$, clipped to $[0,1]$ and held for 15 minutes. The boost factor, the minimum movement, manual moves and any earlier control formula are ignored. Every result that uses $u$ is an estimate.
+
+**Output** (in the `--out` folder, also printed, except the daily table):
+
+| File | Content |
+|---|---|
+| `comfort.csv` | Per season and room: days of data, $DH^-$ and $DH^+$ per day, $DH^-$ per day without targets of 25 °C or more, share of time with such targets, share of time inside the band, mean error |
+| `water_monthly.csv` | Monthly medians of supply, return, valve-weighted room temperature, $\Delta\theta_H$ and $\varepsilon$; months with under 24 valid hours are left out |
+| `allocation_share.csv` | Share of $AU/A$ per season, in %. Per square metre and over the listed rooms only; uses $u$ |
+| `signature.csv` | Per season: daily water $K\,h$, its slope against outdoor temperature, $R^2$, the value fitted at 5 °C outdoor, and an effort/demand ratio that uses $u$ |
+| `daily.csv` | The daily values behind `signature.csv` |
+
+The script also prints the median supply minus return difference in June to August, as a hint of a sensor offset. It is not applied.
+
+**Energy signature.** $K\,h$ is the daily time integral of $\theta_V-\theta_R$ while water appears to circulate ($\theta_V-\bar\theta_i>3$ K and $\theta_V-\theta_R>0.5$ K). It uses measured values only, but it is proportional to heat only if the flow is constant, which is not verified. A change between seasons is therefore not proof of savings. The effort/demand ratio is partly circular, because the reconstructed valve depends on the room temperature.
+
+The results describe the occupants' home. `kpi_results/` is listed in `.gitignore`.
 
 ## References
 

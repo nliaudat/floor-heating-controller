@@ -23,6 +23,8 @@ BAND = 0.5              # K
 STEEPNESS = 0.70
 MIN_SUPPLY_EXCESS = 3.0  # K
 SETTLE_MINUTES = 15
+BOOST_TARGET = 25.0     # degC, targets from here on are reported separately
+REFERENCE_OUTDOOR = 5.0  # degC, weather point used to compare seasons
 WATER_RANGE = (5, 60)   # outside: sensor fault (85 degC is the DS18B20 reset value)
 
 
@@ -74,10 +76,14 @@ def main():
                           "error": t - target}).where((t.notna() & target.notna()), np.nan)
         d = d[heating].dropna()
         g = d.groupby(season(d.index))
+        boost = target.reindex(d.index) >= BOOST_TARGET
+        normal = d.below[~boost]
         comfort.append(pd.DataFrame({
             "room": r,
             "days": g.size() / 1440,
             "below_Kh_per_day": g["below"].mean() * 24,
+            "below_Kh_per_day_without_boost": normal.groupby(season(normal.index)).mean() * 24,
+            "boost_time_pct": boost.groupby(season(d.index)).mean() * 100,
             "above_Kh_per_day": g["above"].mean() * 24,
             "time_in_band_pct": g["inside"].mean() * 100,
             "mean_error_K": g["error"].mean(),
@@ -130,6 +136,7 @@ def main():
         signature.append({"season": name, "days": len(g),
                           "mean_outdoor": g.out.mean(),
                           "water_Kh_per_day": g.kh.mean(),
+                          "water_Kh_at_reference": slope * REFERENCE_OUTDOOR + intercept,
                           "slope_Kh_per_day_per_K": slope,
                           "r2": np.corrcoef(g.out, g.kh)[0, 1] ** 2,
                           "effort_over_demand": g.effort.sum() / g.demand.sum()})

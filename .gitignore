@@ -2,3 +2,6 @@
 secrets.yaml
 # ESPHome build output (compiled firmware contains the secrets)
 .esphome/
+# thermal indicator results (private home data)
+kpi_results/
+__pycache__/
