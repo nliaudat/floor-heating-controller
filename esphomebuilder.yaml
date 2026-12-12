@@ -1,0 +1,52 @@
+# Minimal example for ESPHome Builder (Home Assistant add-on), see
+# https://github.com/nliaudat/floor-heating-controller/issues/26
+#
+# Copy this file into ESPHome Builder. The firmware is pulled from this repository
+# as a remote package; anything set here overrides the package.
+#
+# Secrets to define in ESPHome Builder :
+#   wifi_ssid, wifi_password
+#   floor-heating_encryption_key : generate with `openssl rand -base64 32`
+#   wifi_ssid_1..3, wifi_password_1..3, fallback_hotspot_password :
+#     required by the package's wifi.yaml, even if "networks" is removed below
+#     (dummy values are fine for the numbered ones)
+#
+# Note : the package uses the Home Assistant entity IDs of sensor_temperature.yaml.
+# To use your own sensors or channel settings, fork the repository and set "url" to your fork.
+# Note : OTA encryption does not cover the web_server upload page.
+
+esphome:
+
+# board specific settings, adapt to your ESP32
+esp32:
+  board: esp32dev
+  variant: ESP32
+  framework:
+    advanced:
+      minimum_chip_revision: "3.1"
+      sram1_as_iram: true
+
+api:
+  encryption:
+    key: !secret floor-heating_encryption_key
+
+ota:
+  - platform: esphome
+    encryption:
+
+# optional : remote logging
+# udp:
+# syslog:
+#   port: 6514
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  networks: !remove  # replaces the network list of wifi.yaml
+
+packages:
+  floor_heating_controller:
+    url: https://github.com/nliaudat/floor-heating-controller
+    ref: main
+    files: [config.yaml]
+    refresh: 1d

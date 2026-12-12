@@ -1,5 +1,6 @@
 # change log 
 ## v124:
+* add esphomebuilder.yaml example (ESPHome Builder, proposed by derpeter in issue #26)
 * secrets.yaml is no longer tracked by git : back up your own before updating, or recreate it from secrets.yaml.example
 * fix : remove psram from the ESP32-C3 board (not supported by the chip)
 * fix : pump_control.yaml sends PUMP_OFF after the anti-seize circulation when there is no heat demand

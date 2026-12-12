@@ -32,6 +32,9 @@ esphome run config.yaml
 ```
 
 
+## Using ESPHome Builder (Home Assistant add-on)
+Start from [esphomebuilder.yaml](esphomebuilder.yaml) : it pulls this repository as a remote package. The required secrets are listed at the top of the file.
+
 ## Using ESPNOW for the pump controller
 Add the following to your esp relay config:
 
