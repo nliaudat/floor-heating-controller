@@ -9,7 +9,7 @@ logger:
     binary_sensor: INFO
     cover: INFO
     switch: INFO
-    climate: INFO
+    climate: ERROR
     endstop : DEBUG
     text_sensor : ERROR
     homeassistant.sensor: ERROR
@@ -21,8 +21,6 @@ logger:
     gpio.one_wire: INFO
     esp32.preferences: NONE
     safe_mode: NONE
-    climate: ERROR
-    sensor: ERROR
     ### custom
     heat_ctrl_main: DEBUG        # Log level for the heating controller main
     heat_ctrl_pos: DEBUG        # Log level for the heating controller channel position
