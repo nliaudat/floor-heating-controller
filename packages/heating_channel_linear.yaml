@@ -156,7 +156,7 @@ script:
                 if (target_position <0) { target_position = 0;} 
                 
                 //call movement if target_position change consequently
-                if (abs(id(CH${channel_number}_cover).position - target_position) > id(${id_prefix}min_movement).state/100) {
+                if (fabsf(id(CH${channel_number}_cover).position - target_position) > id(${id_prefix}min_movement).state/100) {
                     auto call = id(CH${channel_number}_cover).make_call();
                     call.set_position(target_position);
                     call.perform();

@@ -38,8 +38,8 @@ output:
       - cover.control:
             id: CH${channel_number}_cover
             position: !lambda |-
-                              if (abs(id(CH${channel_number}_cover).position - state) >= id(${id_prefix}min_movement).state/100) { return state; }
-                              else if (abs(id(CH${channel_number}_cover).position) >= id(${id_prefix}min_movement).state/100 ) {return id(CH${channel_number}_cover).position;}
+                              if (fabsf(id(CH${channel_number}_cover).position - state) >= id(${id_prefix}min_movement).state/100) { return state; }
+                              else if (fabsf(id(CH${channel_number}_cover).position) >= id(${id_prefix}min_movement).state/100 ) {return id(CH${channel_number}_cover).position;}
                               else {
                                      auto call = id(CH${channel_number}_cover).make_call();
                                      call.set_command_close();
