@@ -160,15 +160,15 @@ script:
                 if (target_position <0) { target_position = 0;} 
                 
                 //call movement if target_position change consequently
-                if (abs(id(CH${channel_number}_cover).position - target_position) > id(${id_prefix}min_movement).state/100) {
+                if (fabsf(id(CH${channel_number}_cover).position - target_position) > id(${id_prefix}min_movement).state/100) {
                     auto call = id(CH${channel_number}_cover).make_call();
                     call.set_position(target_position);
                     call.perform();
                     id(${id_prefix}position_logs).publish_state("Adjustment done for CH${channel_number} set to position " + to_string(target_position * 100) + "% (boost=" + to_string(id(${id_prefix}boost_factor).state) + "%)");
-                    ESP_LOGD("heat_ctrl_pos", "Adjustment done for CH${channel_number} set to position %.2f%% (boost=%.2f%%)", target_position, id(${id_prefix}boost_factor).state);
+                    ESP_LOGD("heat_ctrl_pos", "Adjustment done for CH${channel_number} set to position %.2f%% (boost=%.2f%%)", target_position * 100, id(${id_prefix}boost_factor).state);
                 } else {
                     id(${id_prefix}position_logs).publish_state("No adjustment done for CH${channel_number} to target position " + to_string(target_position * 100) + "% cause min movement (" + to_string(id(${id_prefix}min_movement).state) + "%) is not reached");
-                    ESP_LOGD("heat_ctrl_pos", "No adjustment done for CH${channel_number} to target position %.2f%% cause min movement (%.2f%%) is not reached", target_position, id(${id_prefix}min_movement).state);
+                    ESP_LOGD("heat_ctrl_pos", "No adjustment done for CH${channel_number} to target position %.2f%% cause min movement (%.2f%%) is not reached", target_position * 100, id(${id_prefix}min_movement).state);
                 }
 
 ### back electromotive force (back EMF)

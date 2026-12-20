@@ -9,7 +9,7 @@ logger:
     binary_sensor: INFO
     cover: INFO
     switch: INFO
-    climate: INFO
+    climate: ERROR
     endstop : DEBUG
     text_sensor : ERROR
     homeassistant.sensor: ERROR
